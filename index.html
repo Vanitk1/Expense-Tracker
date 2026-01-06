@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Expenses Tracker</div>
+        <select id="month-selector" class="months">
+            <option value="0">January 2026</option>
+            <option value="1">February 2026</option>
+            <option value="2">March 2026</option>
+            <option value="3">April 2026</option>
+            <option value="4">May 2026</option>
+            <option value="5">June 2026</option>
+            <option value="6">July 2026</option>
+            <option value="7">August 2026</option>
+            <option value="8">September 2026</option>
+            <option value="9">October 2026</option>
+            <option value="10">November 2026</option>
+            <option value="11">December 2026</option>
+        </select>
+    </header>
+
+    <div class="container">
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-label">Total spent</div>
+                <div class="card-value" id="total-spent">£0</div>
+                <div class="card-text">This month</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Budget remaining</div>
+                <div class="card-value" id="budget-remaining">£0</div>
+                <div class="card-text" id="total-budget"> of £0</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Transactions</div>
+                <div class="card-value" id="total-transactions">0</div>
+                <div class="card-text">This month</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Biggest expense</div>
+                <div class="card-value" id="biggest-expense">£0</div>
+                <div class="card-text" id="biggest-expense-name"></div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="left-column">
+                
+                <div class="section">
+                    <h2 class="section-title">Add new expense</h2>
+                    <form id="expense-form" class="form-grid">
+                        <div class="form-group">
+                            <label for="expense-description">Description</label>
+                            <input type="text" id="expense-description" placeholder="What did you spend on?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expense-amount">Amount (£)</label>
+                            <input type="number" id="expense-amount" placeholder="0.00" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expense-category">Category</label>
+                            <select id="expense-category" required>
+                                <option value="">Select category</option>
+                                <option value="food">🍔 Food</option>
+                                <option value="transport">🚌 Transport</option>
+                                <option value="bills">📄 Bills</option>
+                                <option value="entertainment">🎬 Entertainment</option>
+                                <option value="shopping">🛍️ Shopping</option>
+                                <option value="others">📦 Others</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expense-date">Date</label>
+                            <input type="date" id="expense-date" required>
+                        </div>
+                        <button type="submit" id="add-expense-btn" class="btn-primary">+ Add expense</button>
+                    </form>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Recent expenses</h2>
+                    <div class="filters-row">
+                        <select id="filter-category" class="filter-select">
+                            <option value="all">All categories</option>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="bills">Bills</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="others">Others</option>
+                        </select>
+                        <select id="filter-time" class="filter-select">
+                            <option value="month">This month</option>
+                            <option value="week">Last 7 days</option>
+                            <option value="30days">Last 30 days</option>
+                            <option value="all">All time</option>
+                        </select>
+                    </div>
+                    <div class="expense-list" id="expense-list">
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="section">
+                    <h2 class="section-title">Budget by category</h2>
+                    <div id="budget-list">
+                        <div class="budget-item" data-category="food">
+                            <div class="budget-header">
+                                <span>🍔 Food</span>
+                                <span class="budget-amounts">£0 / £300</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-green" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="budget-item" data-category="transport">
+                            <div class="budget-header">
+                                <span>🚌 Transport</span>
+                                <span class="budget-amounts">£0 / £150</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-blue" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="budget-item" data-category="bills">
+                            <div class="budget-header">
+                                <span>📄 Bills</span>
+                                <span class="budget-amounts">£0 / £200</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-orange" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="budget-item" data-category="entertainment">
+                            <div class="budget-header">
+                                <span>🎬 Entertainment</span>
+                                <span class="budget-amounts">£0 / £100</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-purple" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="budget-item" data-category="shopping">
+                            <div class="budget-header">
+                                <span>🛍️ Shopping</span>
+                                <span class="budget-amounts">£0 / £150</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-pink" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="budget-item" data-category="others">
+                            <div class="budget-header">
+                                <span>📦 Other</span>
+                                <span class="budget-amounts">£0 / £100</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-grey" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="edit-budgets-btn" class="btn-outline">⚙️ Edit budgets</button>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Monthly summary</h2>
+                    <div id="monthly-summary">
+                        <div class="summary-row">
+                            <span>🍔 Food</span>
+                            <span id="summary-food">£0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>🚌 Transport</span>
+                            <span id="summary-transport">£0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>📄 Bills</span>
+                            <span id="summary-bills">£0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>🎬 Entertainment</span>
+                            <span id="summary-entertainment">£0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>🛍️ Shopping</span>
+                            <span id="summary-shopping">£0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>📦 Other</span>
+                            <span id="summary-others">£0</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total</span>
+                            <span id="summary-total">£0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="budget-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Edit budgets</h2>
+            <div class="budget-form">
+                <div class="budget-input-group">
+                    <label>🍔 Food</label>
+                    <input type="number" id="budget-food" min="0">
+                </div>
+                <div class="budget-input-group">
+                    <label>🚌 Transport</label>
+                    <input type="number" id="budget-transport" min="0">
+                </div>
+                <div class="budget-input-group">
+                    <label>📄 Bills</label>
+                    <input type="number" id="budget-bills" min="0">
+                </div>
+                <div class="budget-input-group">
+                    <label>🎬 Entertainment</label>
+                    <input type="number" id="budget-entertainment" min="0">
+                </div>
+                <div class="budget-input-group">
+                    <label>🛍️ Shopping</label>
+                    <input type="number" id="budget-shopping" min="0">
+                </div>
+                <div class="budget-input-group">
+                    <label>📦 Other</label>
+                    <input type="number" id="budget-others" min="0">
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="save-budgets-btn" class="btn-primary">Save</button>
+                <button id="cancel-budgets-btn" class="btn-outline">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js" defer></script>
+</body>
+</html>
