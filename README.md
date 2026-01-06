@@ -9,14 +9,23 @@ https://vanitk1.github.io/Expense-Tracker/
 **Features**
 
 Add expenses — Log expenses with description, amount, category, and date
+
 Delete expenses — Remove expenses you no longer need
+
 Category tracking — Organise expenses into Food, Transport, Bills, Entertainment, Shopping, and Other
+
 Budget management — Set monthly budgets for each category
+
 Progress bars — Visual indicators showing how much of each budget you've used
+
 Month filtering — View expenses for specific months
+
 Category/time filtering — Filter by category or time period (last 7 days, 30 days, all time)
+
 Summary cards — Quick overview of total spent, budget remaining, transaction count, and biggest expense
+
 Monthly summary — Breakdown of spending by category
+
 Data persistence — All data saved to localStorage (persists after browser refresh)
 
 **Technologies**
@@ -61,3 +70,4 @@ expenses — Array of all expense objects
 budgets — Object containing budget amounts per category
 
 Data persists between sessions but is specific to your browser. Clearing browser data will remove all expenses.
+
